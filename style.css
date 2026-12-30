@@ -1,0 +1,435 @@
+:root {
+  --bg1: #0b3d5c; --bg2: #12707a; --bg3: #e8f4f2;
+  --glass: rgba(255,255,255,.82);
+  --glass-strong: rgba(255,255,255,.94);
+  --text: #10222e; --muted: #4a6572;
+  --teal: #0b6e4f; --blue: #1565c0; --azure: #0277bd;
+  --indigo: #3949ab; --red: #c62828; --amber: #ef6c00;
+  --slate: #546e7a; --border: rgba(16,34,46,.14);
+  /* Used-row tokens (v0.4): solid surface so contrast
+     is exact, day and night. Title 7.1:1, meta 5.6:1,
+     expiry red 5.0:1, USED pill 5.4:1, Revive 6.3:1. */
+  --used-surface: #d9e2e6; --used-text: #2f4a57;
+  --used-muted: #3c5a68; --expiry-red: #b71c1c;
+  --used-pill: #546e7a; --revive-bg: #0b6e4f;
+  --shadow: 0 6px 24px rgba(4,32,48,.18);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg1: #04121e; --bg2: #07303a; --bg3: #0a1c26;
+    --glass: rgba(18,38,50,.86);
+    --glass-strong: rgba(20,44,58,.96);
+    --text: #e8f2f6; --muted: #9db8c4;
+    --border: rgba(232,242,246,.16);
+    /* Used-row tokens, night: title 9.7:1, meta
+       8.2:1, expiry red 8.5:1 on --used-surface. */
+    --used-surface: #12222c; --used-text: #b7cbd5;
+    --used-muted: #a3bcc8; --expiry-red: #ffa39c;
+    --used-pill: #546e7a; --revive-bg: #0b6e4f;
+    --shadow: 0 6px 24px rgba(0,0,0,.45);
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: linear-gradient(160deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+  min-height: 100dvh;
+}
+#app {
+  max-width: 560px; margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 14px) 14px
+           calc(env(safe-area-inset-bottom) + 28px);
+}
+h1 { font-size: 1.5rem; margin: .2em 0; }
+h2 { font-size: 1.12rem; margin: .4em 0; }
+.pane {
+  background: var(--glass);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border); border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 14px; margin: 12px 0;
+}
+.topbar {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 6px;
+}
+.topbar .title { flex: 1; min-width: 0; }
+.topbar .title h1 {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.iconbtn {
+  flex: 0 0 auto; width: 44px; height: 44px; border-radius: 14px;
+  border: 1px solid var(--border); background: var(--glass);
+  color: var(--text); font-size: 1.25rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.btn {
+  display: block; width: 100%; min-height: 44px;
+  padding: 13px 14px; margin: 8px 0;
+  border-radius: 14px; border: 1px solid var(--border);
+  background: var(--glass-strong); color: var(--text);
+  font-size: 1rem; font-weight: 600; cursor: pointer;
+  overflow-wrap: normal; word-break: normal; hyphens: none;
+}
+.btn.primary { background: var(--teal); color: #fff; border-color: transparent; }
+.btn.blue { background: var(--blue); color: #fff; border-color: transparent; }
+.btn.danger { background: var(--red); color: #fff; border-color: transparent; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btnrow { display: flex; gap: 8px; flex-wrap: wrap; }
+.btnrow .btn { flex: 1 1 140px; width: auto; }
+input[type="text"], input[type="password"], input[type="number"],
+input[type="date"], textarea, select {
+  width: 100%; padding: 12px; margin: 6px 0 10px;
+  border-radius: 12px; border: 1px solid var(--border);
+  background: var(--glass-strong); color: var(--text);
+  font-size: 1rem;
+}
+label { font-size: .9rem; color: var(--muted); font-weight: 600; }
+.muted { color: var(--muted); }
+.small { font-size: .86rem; }
+.warn { color: var(--amber); font-weight: 700; }
+.err { color: var(--red); font-weight: 700; }
+.group {
+  border: 2px solid var(--border); border-radius: 18px;
+  margin: 12px 0; overflow: hidden;
+  background: var(--glass);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
+}
+.group.open { box-shadow: 0 0 0 3px rgba(255,255,255,.35), var(--shadow); }
+.grouphead {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px; cursor: pointer; user-select: none;
+}
+.grouphead .gname { flex: 1; font-weight: 700; font-size: 1.05rem;
+  overflow-wrap: normal; word-break: normal; }
+.count {
+  background: var(--slate); color: #fff; border-radius: 999px;
+  padding: 2px 10px; font-size: .85rem; font-weight: 700;
+}
+.minilogos { display: flex; gap: 4px; }
+.tagrow, .coderow {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 14px; border-top: 1px solid var(--border);
+  cursor: pointer;
+}
+.tagrow .tname, .coderow .cname { flex: 1; min-width: 0; }
+.coderow .cname .t1 {
+  font-weight: 650; overflow-wrap: normal; word-break: normal;
+}
+.coderow .cname .t2 { color: var(--muted); font-size: .86rem; }
+/* Used rows (v0.4): obviously dimmed, still readable.
+   No whole-row opacity — that also faded the Revive
+   button and the protected lock. Instead: solid muted
+   surface + slate edge, tile/marker greyed out, title
+   and amount in --used-text/--used-muted (contrast
+   audited above), USED pill, expiry red kept red,
+   lock and Revive at full strength. */
+.coderow.used {
+  background: var(--used-surface);
+  box-shadow: inset 4px 0 0 var(--slate);
+}
+.coderow.used .tile, .coderow.used .marker {
+  filter: grayscale(1); opacity: .32;
+}
+.coderow.used .cname .t1 { color: var(--used-text); }
+.coderow.used .cname .t2 { color: var(--used-muted); }
+.coderow .expiry-urgent {
+  color: var(--expiry-red); font-weight: 700;
+}
+.used-pill {
+  display: inline-block; padding: 0 7px; border-radius: 999px;
+  background: var(--used-pill); color: #fff;
+  font-size: .72rem; font-weight: 800; letter-spacing: .05em;
+  vertical-align: 1px;
+}
+.coderow.used .lockmark { opacity: 1; }
+.tile {
+  flex: 0 0 auto; width: 42px; height: 42px; border-radius: 11px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 800; font-size: 1rem;
+  text-shadow: 0 1px 2px rgba(0,0,0,.45);
+  overflow: hidden;
+}
+.tile img { width: 100%; height: 100%; object-fit: cover; }
+.tile.small { width: 24px; height: 24px; border-radius: 7px; font-size: .68rem; }
+.marker {
+  flex: 0 0 auto; width: 44px; height: 44px; border: none;
+  background: none; font-size: 1.15rem; cursor: pointer; color: var(--muted);
+  padding: 0;
+}
+.lockmark { flex: 0 0 auto; font-size: 1rem; }
+.revive {
+  flex: 0 0 auto; padding: 8px 12px; border-radius: 11px;
+  border: 1px solid var(--border); background: var(--glass-strong);
+  color: var(--text); font-weight: 700; cursor: pointer;
+  min-height: 44px;
+}
+/* Revive/Restore on a used row: full-strength solid
+   button, clearly tappable against the dimmed row. */
+.coderow.used .revive {
+  background: var(--revive-bg); color: #fff;
+  border-color: transparent; opacity: 1;
+}
+/* Home layout (v0.6): full-width bars — Expiring
+   soon above tag groups, secondary bars below.
+   Real buttons >=44px, one font size, labels wrap
+   between whole words only, grow at enlarged font. */
+.homebars {
+  display: flex; flex-direction: column;
+  gap: 8px; margin: 8px 0;
+}
+.belowbars { margin-top: 14px; }
+.bar {
+  display: flex; flex-direction: row; align-items: center;
+  justify-content: space-between; gap: 10px;
+  width: 100%; min-height: 56px; padding: 10px 14px;
+  margin: 0; border-radius: 16px;
+  background: var(--glass); border: 1px solid var(--border);
+  cursor: pointer; font: inherit; font-size: 1rem;
+  font-weight: 700; text-align: left; color: var(--text);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.bar .barlabel {
+  flex: 1; overflow-wrap: normal; word-break: normal; hyphens: none;
+}
+.bar.expiring { border: 2px solid var(--red); color: var(--red); }
+.bar.allcodes { border-color: var(--azure); color: var(--azure); }
+.bar.untagged { border-color: var(--amber); color: var(--amber); }
+.bar.bin { border-color: var(--slate); color: var(--slate); }
+.bar.verify { border-color: var(--amber); color: var(--amber); }
+.slider {
+  display: flex; border: 1px solid var(--border);
+  border-radius: 999px; overflow: hidden; background: var(--glass);
+}
+.slider button {
+  flex: 1; min-height: 44px; padding: 9px 10px;
+  border: none; background: none;
+  color: var(--muted); font-weight: 700; font-size: .95rem; cursor: pointer;
+  white-space: nowrap;
+}
+.slider button.on { background: var(--teal); color: #fff; }
+.slider button.on.used-on { background: var(--slate); }
+.barcode-screen {
+  background: #fff; color: #000; border-radius: 18px;
+  padding: 22px 14px; text-align: center; margin: 12px 0;
+}
+.barcode-screen canvas { max-width: 100%; height: auto; }
+.barcode-value {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 1.05rem; letter-spacing: .04em; margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+.original-img { width: 100%; border-radius: 14px; display: block; }
+/* Detail layout (v0.7): barcode/original immediately
+   (white, scannable day and night, no marker on it),
+   PIN code + Show original and Spend + Current
+   amount pairs, then equal Re-marker / Lock / Pin
+   squares, bin/restore below. Labels wrap between
+   whole words only; square labels stay on one row
+   at enlarged font (capped by viewport width, the
+   icon and square still grow). */
+.detail-barcode {
+  display: block; width: 100%; border: none;
+  font: inherit; cursor: pointer;
+}
+.detail-barcode canvas { display: block; margin: 0 auto; }
+.detail-barcode .barcode-value { display: block; }
+.detail-original {
+  display: block; width: 100%; margin: 12px 0;
+  padding: 10px; border: none; border-radius: 18px;
+  background: #fff; color: #000;
+  font: inherit; cursor: pointer;
+}
+.detail-original .barcode-value { display: block; }
+.detail-pair .btn { flex: 1 1 140px; }
+.pin-code-btn { overflow-wrap: anywhere; }
+.square-row {
+  display: grid; gap: 8px; margin: 8px 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.square-btn {
+  aspect-ratio: 1 / 1; min-height: 44px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 4px; padding: 8px 4px; border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--glass-strong); color: var(--text);
+  font: inherit; font-weight: 700; cursor: pointer;
+  overflow-wrap: normal; word-break: normal; hyphens: none;
+}
+.square-icon {
+  display: flex; align-items: center;
+  justify-content: center;
+  font-size: 1.6rem; line-height: 1; min-height: 1.6rem;
+}
+.square-label {
+  font-size: min(.95rem, 4.2vw); line-height: 1.15;
+  white-space: nowrap;
+}
+.square-status {
+  font-size: min(.8rem, 3.8vw); line-height: 1.15;
+  font-weight: 600; color: var(--muted);
+  white-space: nowrap;
+}
+.square-btn.remark.no-marker .square-icon { color: var(--muted); }
+.solid-star { width: 1.6rem; height: 1.6rem; display: block; }
+.square-btn.lock.is-locked { border: 2px solid var(--amber); }
+.square-btn.pin.is-pinned {
+  background: var(--blue); color: #fff;
+  border-color: transparent;
+}
+.square-btn.pin.is-pinned .square-status { color: #fff; }
+.square-btn.pin.not-pinned .square-icon {
+  filter: grayscale(1); opacity: .55;
+}
+.square-btn:focus-visible, .detail-barcode:focus-visible,
+.detail-original:focus-visible, .pin-code-btn:focus-visible {
+  outline: 3px solid var(--azure); outline-offset: 2px;
+}
+.modal-back {
+  position: fixed; inset: 0; background: rgba(2,18,28,.55);
+  display: flex; align-items: flex-end; justify-content: center;
+  z-index: 50;
+}
+.modal {
+  background: var(--glass-strong);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border-radius: 22px 22px 0 0; width: 100%; max-width: 560px;
+  max-height: 92dvh; overflow-y: auto;
+  padding: 18px 16px calc(env(safe-area-inset-bottom) + 18px);
+  color: var(--text);
+}
+.pin-dots { text-align: center; font-size: 1.8rem; letter-spacing: .35em;
+  min-height: 2.2rem; }
+.pinpad {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  margin: 12px 0;
+}
+.pinpad button {
+  padding: 18px 0; font-size: 1.55rem; font-weight: 700;
+  border-radius: 16px; border: 1px solid var(--border);
+  background: var(--glass); color: var(--text); cursor: pointer;
+}
+.pinpad button:disabled { opacity: .4; }
+.shake { animation: shake .35s; }
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(env(safe-area-inset-bottom) + 18px);
+  background: rgba(10,30,42,.94); color: #fff;
+  padding: 12px 18px; border-radius: 999px; z-index: 80;
+  max-width: 92vw; text-align: center; font-weight: 600;
+}
+.qrbox { background: #fff; border-radius: 16px; padding: 14px;
+  text-align: center; margin: 10px 0; }
+.qrbox canvas { max-width: 100%; height: auto; }
+.fpwords { font-size: 1.15rem; font-weight: 800; text-align: center;
+  margin: 8px 0; overflow-wrap: normal; }
+video.scan { width: 100%; border-radius: 14px; background: #000; }
+.cover { text-align: center; padding-top: 9dvh; }
+.cover .appicon { width: 118px; height: 118px; border-radius: 28px;
+  box-shadow: var(--shadow); }
+.kv { display: flex; gap: 10px; padding: 5px 0; }
+.kv .k { flex: 0 0 38%; color: var(--muted); font-weight: 650; }
+.kv .v { flex: 1; overflow-wrap: anywhere; }
+
+/* Undo bar (v0.4): 4 seconds (C.UNDO_MS in core.js),
+   Back dismisses it immediately. Toasts stack above
+   it while it is showing. */
+.undobar {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(env(safe-area-inset-bottom) + 18px);
+  display: flex; align-items: center; gap: 14px;
+  background: rgba(10,30,42,.96); color: #fff;
+  padding: 10px 10px 10px 18px; border-radius: 999px;
+  z-index: 90; max-width: 92vw; font-weight: 600;
+  box-shadow: var(--shadow);
+}
+.undobar .undomsg { overflow-wrap: normal; word-break: normal; }
+.undobtn {
+  flex: 0 0 auto; min-height: 44px; padding: 8px 18px;
+  border: none; border-radius: 999px; cursor: pointer;
+  background: var(--teal); color: #fff;
+  font-size: 1rem; font-weight: 800;
+}
+body.has-undo .toast {
+  bottom: calc(env(safe-area-inset-bottom) + 86px);
+}
+
+/* v0.8 state language: active full-colour filled,
+   inactive hollow outline. */
+.marker.no-marker { opacity: .55; }
+.marker.has-marker { opacity: 1; }
+.state-icon { width: 1.7rem; height: 1.7rem; display: block; }
+.square-btn.lock.is-locked {
+  background: var(--glass-strong);
+}
+.square-btn.lock.is-locked .square-icon { color: var(--amber); }
+.square-btn.lock.is-unlocked .square-icon { color: var(--muted); }
+.square-btn.pin.is-pinned .square-icon { color: #fff; }
+.square-btn.pin.not-pinned .square-icon { color: var(--muted); }
+.marker-picker {
+  display: grid; gap: 8px; margin: 12px 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.marker-choice {
+  min-height: 52px; padding: 10px 8px; border-radius: 14px;
+  border: 1px dashed var(--border);
+  background: var(--glass); color: var(--muted);
+  font: inherit; font-weight: 700; cursor: pointer;
+  filter: grayscale(1); opacity: .72;
+  overflow-wrap: normal; word-break: normal; hyphens: none;
+}
+.marker-choice.current {
+  border: 2px solid var(--teal); color: var(--text);
+  background: var(--glass-strong);
+  filter: none; opacity: 1;
+}
+.marker-choice:focus-visible {
+  outline: 3px solid var(--azure); outline-offset: 2px;
+}
+
+/* v0.9 proper gear + move-to-top square label fit. */
+.gear-icon { width: 1.55rem; height: 1.55rem; display: block; }
+.square-btn.move-top .square-label {
+  font-size: min(.85rem, 3.8vw);
+}
+
+/* v0.10 Android v0.44-v0.46 parity: glass Tag pane,
+   section gaps, icon-only rectangles, pinch zoom. */
+.glasspane {
+  background: var(--glass);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 2px solid var(--border); border-radius: 18px;
+  box-shadow: var(--shadow); padding: 12px; margin: 10px 0;
+}
+.panetitle { font-weight: 800; margin: 0 2px 10px; }
+.tagpane-btns { display: grid; gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tagpane-btn {
+  min-height: 56px; border-radius: 14px; cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--glass-strong); color: var(--teal);
+  display: flex; align-items: center; justify-content: center;
+}
+.tagpane-icon { width: 1.8rem; height: 1.8rem; display: block; }
+.tagpane-btn:focus-visible { outline: 3px solid var(--azure); outline-offset: 2px; }
+.homebars { margin: 10px 0; }
+.group { margin: 10px 0; }
+.belowbars { margin-top: 10px; }
+.zoom-viewport {
+  overflow: hidden; border-radius: 14px; background: #fff;
+  touch-action: pan-y; -webkit-user-select: none; user-select: none;
+}
+.zoom-inner { transform-origin: center center; will-change: transform; }
+.zoom-inner canvas { image-rendering: pixelated; }
+.zoom-inner .barcode-value { display: block; }
+.original-zoom { margin: 12px 0; }
+.detail-barcode, .detail-original { cursor: pointer; }
